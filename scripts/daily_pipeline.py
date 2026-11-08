@@ -1,6 +1,7 @@
 import os
 import subprocess
 import sys
+import shutil 
 from datetime import datetime
 from pathlib import Path
 
@@ -137,13 +138,21 @@ def main():
             send_telegram_message(msg)
             return
 
-        # [3/3] Publish Content to LinkedIn
+                # [3/3] Publish Content to LinkedIn
         print("\n[3/3] Publishing content...")
         run_command([sys.executable, "-m", "scripts.publish", str(draft)])
 
+        # --- NEW: MOVE FILE TO PUBLISHED FOLDER ---
+        PUBLISHED_DIR.mkdir(parents=True, exist_ok=True)
+        published_path = PUBLISHED_DIR / draft.name
+        
+        # Move the file from drafts to published
+        shutil.move(str(draft), str(published_path))
+        print(f"📁 Moved {draft.name} to published archive.")
+        # ------------------------------------------
+
         print("\n" + "=" * 60)
         print("✅ DAILY PIPELINE COMPLETED SUCCESSFULLY")
-        print("=" * 60)
 
         # Notify Success via Telegram
         send_telegram_message(
