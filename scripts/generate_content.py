@@ -168,11 +168,11 @@ def generate_post(topic, category):
     # STAGE 1: THE STRATEGIST
     # ==========================================
     post_styles = [
-        "A personal story / lesson learned (First person: 'I', 'my team')",
-        "An unpopular opinion or myth-busting (Direct, slightly provocative)",
+        "An industry observation (Third person / 'I see many IT professionals do X')",
+        "An unpopular opinion or myth-busting (Direct, slightly provocative, NO personal backstory)",
         "A behind-the-scenes look at how something actually works (Analytical)",
-        "A tactical checklist or 'how-to' disguised as a story (Practical)",
-        "A career observation (Objective, third-person advice)"
+        "A tactical checklist or 'how-to' (Practical, step-by-step)",
+        "A 'what I look for when hiring/mentoring' perspective (Objective, leadership tone)"
     ]
     selected_style = random.choice(post_styles)
 
@@ -215,10 +215,15 @@ def generate_post(topic, category):
     Requirements:
     - The requested style for this post is: **{selected_style}**
     - Tone: Conversational, professional, and slightly opinionated. Like a colleague sharing wisdom over coffee.
+    
+    CRITICAL RULES:
+    - DO NOT invent fake personal backstories. (e.g., Do NOT say "Two years ago I had 5 certs" or "My mentor told me"). 
+    - If using a story, use third-person observations: "I've seen many junior engineers..." or "A common trap I see in IT is..."
+    - DO NOT use the phrase "Principal Architect", "tutorial hell", or talk about "collecting certifications". We have already covered this in previous posts.
+    
     - DO NOT use AI clichés. 
       * BANNED OPENINGS: "Here is...", "Stop doing X...", "The fastest way to...", "In the world of...", "I spent my first..."
       * BANNED FORMAT: Do not use bulleted lists with bold headers. Write in paragraphs.
-    - DO NOT include code blocks or terminal commands unless they are absolutely necessary.
     - Instead of a generic question like "What do you think?", ask a specific question.
     - Include 3 to 5 relevant hashtags.
     - Keep it under 250 words.
