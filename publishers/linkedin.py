@@ -4,6 +4,7 @@ import requests
 from dotenv import load_dotenv
 
 from publishers.base import Publisher
+from publishers.linkedin_token import get_linkedin_access_token
 
 
 class LinkedInPublisher(Publisher):
@@ -14,7 +15,7 @@ class LinkedInPublisher(Publisher):
     def __init__(self, dry_run=True):
         load_dotenv()
 
-        self.access_token = os.getenv("LINKEDIN_ACCESS_TOKEN")
+        self.access_token = get_linkedin_access_token()
         self.author_urn = os.getenv("LINKEDIN_AUTHOR_URN")
         self.version = os.getenv("LINKEDIN_VERSION", "202607")
         self.dry_run = dry_run
